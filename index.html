@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استخاره  القرآن الكريم وفق الحروف.. ١٩.٩.١٩ </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap');
+
+        :root {
+            --primary: #1e3c72;
+            --accent: #d4af37; /* ذهبي */
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+            background-image: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 500px; /* وسعنا الكارت شوية للصورة */
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .form-group { margin-bottom: 15px; text-align: right; }
+        label { display: block; margin-bottom: 5px; color: #94a3b8; font-size: 0.9rem; }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            background: #0f172a;
+            color: #fff;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5), inset -1px -1px 2px rgba(255,255,255,0.05);
+            outline: none;
+        }
+
+        input:focus, select:focus { border: 1px solid var(--accent); }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(145deg, var(--accent), #b89628);
+            color: #000;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+            transition: 0.2s;
+        }
+
+        .btn-submit:active { transform: scale(0.98); }
+
+        /* منطقة عرض النتيجة والصورة */
+        .result-box {
+            margin-top: 25px;
+            padding: 15px;
+            background: #000;
+            border-radius: 15px;
+            border: 1px solid var(--accent);
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .result-text {
+            color: var(--accent);
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .quran-image-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #fff;
+        }
+
+        .quran-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>استخارة القرآن الكريم</h1>
+        
+        <div class="form-group">
+            <label>اسم صاحب الخيرة</label>
+            <input type="text" id="userName" placeholder="الاسم">
+        </div>
+
+        <div class="form-group">
+            <label>اسم الأم</label>
+            <input type="text" id="motherName" placeholder="اسم الأم">
+        </div>
+
+        <div class="form-group">
+            <label>اليوم (سيتم حذف "ال" تلقائياً)</label>
+            <select id="dayName">
+                <option value="الاحد">الأحد (يحسب: أحد)</option>
+                <option value="الاثنين">الاثنين (يحسب: إثنين)</option>
+                <option value="الثلاثاء">الثلاثاء (يحسب: ثلاثاء)</option>
+                <option value="الاربعاء">الأربعاء (يحسب: أربعاء)</option>
+                <option value="الخميس">الخميس (يحسب: خميس)</option>
+                <option value="الجمعة">الجمعة (يحسب: جمعة)</option>
+                <option value="السبت">السبت (يحسب: سبت)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>الشهر الهجري (رقم)</label>
+                    <input type="number" id="hijriMonth" placeholder="مثال: 8">
+                </div>
+                <div style="flex: 1;">
+                    <label>يوم الشهر (رقم)</label>
+                    <input type="number" id="hijriDay" placeholder="مثال: 9">
+                </div>
+            </div>
+            <small style="color: #64748b; font-size: 0.7rem; margin-top: 5px; display:block;">* يضاف 2 لليوم تلقائياً</small>
+        </div>
+
+        <div class="form-group">
+            <label>النية (مثال: نجاح، زواج)</label>
+            <input type="text" id="niyah" placeholder="اكتب النية">
+        </div>
+
+        <button class="btn-submit" onclick="calculateIstikhara()">اعقد النية واكشف</button>
+
+        <div class="result-box" id="resultBox">
+            <div class="result-text">
+                صفحة رقم: <span id="pageNumberDisplay"></span>
+            </div>
+            <div class="quran-image-container">
+                <img id="quranImage" class="quran-image" src="" alt="صفحة القرآن">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة إزالة "ال" التعريف
+        function removeAl(text) {
+            text = text.trim();
+            // اذا تبدأ بـ "ال" نحذف اول حرفين
+            if (text.startsWith("ال")) return text.substring(2);
+            // اذا تبدأ بـ "أل" (همزة)
+            if (text.startsWith("أل")) return text.substring(2);
+            // اذا تبدأ بـ "إل"
+            if (text.startsWith("إل")) return text.substring(2);
+            return text;
+        }
+
+        const abjadValues = {
+            'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1, 'ء': 1, 'ؤ': 6, 'ئ': 10, 'ى': 10,
+            'ب': 2, 'ت': 400, 'ث': 500, 'ج': 3, 'ح': 8, 'خ': 600,
+            'د': 4, 'ذ': 700, 'ر': 200, 'ز': 7, 'س': 60, 'ش': 300,
+            'ص': 90, 'ض': 800, 'ط': 9, 'ظ': 900, 'ع': 70, 'غ': 1000,
+            'ف': 80, 'ق': 100, 'ك': 20, 'ل': 30, 'm': 40, 'م': 40, 
+            'ن': 50, 'ه': 5, 'ة': 5, 'و': 6, 'ي': 10
+        };
+
+        function getAbjadValue(str) {
+            let total = 0;
+            // هنا نطبق دالة حذف ال التعريف قبل الحساب
+            let cleanStr = removeAl(str); 
+            cleanStr = cleanStr.replace(/\s/g, ''); 
+            
+            for (let i = 0; i < cleanStr.length; i++) {
+                let char = cleanStr[i];
+                if (abjadValues[char]) {
+                    total += abjadValues[char];
+                }
+            }
+            return total;
+        }
+
+        function calculateIstikhara() {
+            let userName = document.getElementById('userName').value;
+            let motherName = document.getElementById('motherName').value;
+            let dayName = document.getElementById('dayName').value;
+            let hijriMonth = parseInt(document.getElementById('hijriMonth').value) || 0;
+            let hijriDay = parseInt(document.getElementById('hijriDay').value) || 0;
+            let niyah = document.getElementById('niyah').value;
+
+            if(!userName || !motherName || !niyah || hijriMonth === 0 || hijriDay === 0) {
+                alert("يرجى ملء كافة الحقول");
+                return;
+            }
+
+            // 1. الحساب (مع حذف ال التعريف تلقائيا داخل الدالة)
+            let val1 = getAbjadValue(userName);
+            let val2 = getAbjadValue(motherName);
+            let val3 = getAbjadValue(dayName); // هنا اليوم ينحسب بدون ال
+            let val4 = getAbjadValue(niyah);   // النية تنحسب بدون ال
+
+            // 2. الأرقام
+            let monthVal = hijriMonth;
+            let dayValCalc = hijriDay + 2;
+
+            // المجموع
+            let total = val1 + val2 + val3 + val4 + monthVal + dayValCalc;
+
+            // تنقيص 604
+            let finalPage = total;
+            while (finalPage > 604) {
+                finalPage = finalPage - 604;
+            }
+            if (finalPage === 0) finalPage = 604;
+
+            // عرض الرقم
+            document.getElementById('pageNumberDisplay').innerText = finalPage;
+
+            // عرض الصورة
+            // تحويل الرقم إلى صيغة 3 خانات (مثلاً 5 يصير 005) لأن رابط الصور يتطلب هذا الشكل
+            let pageString = finalPage.toString().padStart(3, '0');
+            
+            // رابط صور المصحف (مشروع جامعة الملك سعود - جودة عالية)
+            let imgUrl = `https://quran.ksu.edu.sa/png_big/${pageString}.png`;
+            
+            let imgElement = document.getElementById('quranImage');
+            imgElement.src = imgUrl;
+
+            document.getElementById('resultBox').style.display = 'block';
+            
+            // سكرول للنتيجة عشان يشوفها بالموبايل
+            document.getElementById('resultBox').scrollIntoView({behavior: "smooth"});
+        }
+    </script>
+</body>
+</html>
